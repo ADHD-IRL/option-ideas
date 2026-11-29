@@ -1,0 +1,18 @@
+---
+layout: default
+title: Weeks
+permalink: /weeks/
+---
+{% assign weeks = site.weeks | sort: "week_of" | reverse %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Every week</h1>
+    <p>Newest first. Each week has the ranked screen, the earnings plays and the calendar of catalysts.</p>
+  </div>
+</section>
+<section class="wrap">
+  <p class="count">{{ weeks | size }} {% if weeks.size == 1 %}week{% else %}weeks{% endif %}</p>
+  <div class="cards">
+    {% for w in weeks %}{% include week-card.html week=w %}{% endfor %}
+  </div>
+</section>

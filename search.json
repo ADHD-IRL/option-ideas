@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /search.json
+---
+{% assign weeks = site.weeks | sort: "week_of" | reverse %}{% assign first = true %}[{% for w in weeks %}{% for i in w.ideas %}{% unless first %},{% endunless %}{% assign first = false %}{% capture u %}{{ w.url | relative_url }}#{{ i.ticker | slugify }}-{{ i.kind }}{% endcapture %}{% capture t %}{{ i.ticker }} {{ i.strategy | downcase }}{% endcapture %}{% capture p %}{{ i.legs }}{% if i.expiry %}, {{ i.expiry }}{% endif %}{% endcapture %}{% capture c %}{{ i.company }} {{ i.reports }} {{ i.catalyst }} {{ i.thesis }} {{ i.plan }} {{ i.vol_note }} {{ i.watch }} {{ i.verdict }}{% endcapture %}{"t":{{ t | jsonify }},"p":{{ p | jsonify }},"u":{{ u | jsonify }},"y":{% if i.kind == "earnings" %}"Earnings play"{% else %}"Weekly screen"{% endif %},"s":{{ i.thesis | default: i.watch | default: "" | jsonify }},"b":{{ i.ticker | split: "," | jsonify }},"r":[],"k":[{{ i.strategy | jsonify }},{{ i.bias | jsonify }}],"d":{{ w.title | jsonify }},"c":{{ c | strip_html | normalize_whitespace | jsonify }}}{% endfor %}{% endfor %}]

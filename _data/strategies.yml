@@ -1,0 +1,16 @@
+# One line on each strategy, shown on the Strategies page. Add a line when a week uses a
+# strategy that isn't here yet; a strategy without a line still gets its own section.
+- name: "Bear put spread"
+  blurb: "Buy a put and sell a lower put. Pays if the stock falls; the most you can lose is the debit."
+- name: "Bull call spread"
+  blurb: "Buy a call and sell a higher call. Pays if the stock rises; the most you can lose is the debit."
+- name: "Call calendar"
+  blurb: "Sell a near-dated call and buy a later one at the same strike. Pays if the stock sits near the strike while the near option's extra premium fades."
+- name: "Iron condor"
+  blurb: "Sell a put spread and a call spread around the price. Pays if the stock stays between the short strikes; the most you can lose is the width minus the credit."
+- name: "Long straddle"
+  blurb: "Buy a call and a put at the same strike. Pays on a big move either way; the most you can lose is the debit."
+- name: "Put credit spread"
+  blurb: "Sell a put and buy a lower put. Pays if the stock stays above the short strike."
+- name: "Call credit spread"
+  blurb: "Sell a call and buy a higher call. Pays if the stock stays below the short strike."

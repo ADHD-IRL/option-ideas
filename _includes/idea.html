@@ -1,0 +1,36 @@
+{% assign i = include.idea %}
+<article class="idea" id="{{ i.ticker | slugify }}-{{ i.kind }}">
+  <header class="idea-head">
+    <span class="rank">#{{ i.rank }}</span>
+    <h3><a class="ticker" href="{{ '/tickers/' | relative_url }}#{{ i.ticker | slugify }}">{{ i.ticker }}</a>{% if i.company %} <small>{{ i.company }}</small>{% endif %}</h3>
+    <a class="strategy" href="{{ '/strategies/' | relative_url }}#{{ i.strategy | slugify }}">{{ i.strategy }}</a>
+    {% include bias.html bias=i.bias %}
+    {% if i.verdict %}<span class="verdict">{{ i.verdict }}</span>{% endif %}
+  </header>
+  {% if i.legs %}<p class="legs">{{ i.legs }}{% if i.expiry %} <span>· {{ i.expiry }}</span>{% endif %}</p>{% endif %}
+  <dl class="facts">
+    {% if i.reports %}<div><dt>Reports</dt><dd>{{ i.reports }}</dd></div>{% endif %}
+    {% if i.spot %}<div><dt>Stock price</dt><dd>{{ i.spot }}</dd></div>{% endif %}
+    {% if i.est_price %}<div><dt>Est. price</dt><dd>{{ i.est_price }}</dd></div>{% endif %}
+    {% if i.max_loss %}<div><dt>Max loss</dt><dd>{{ i.max_loss }}</dd></div>{% endif %}
+    {% if i.max_gain %}<div><dt>Max gain</dt><dd>{{ i.max_gain }}</dd></div>{% endif %}
+    {% if i.breakeven %}<div><dt>Breakeven</dt><dd>{{ i.breakeven }}</dd></div>{% endif %}
+    {% if i.reward_risk %}<div><dt>Reward to risk</dt><dd>{{ i.reward_risk }}</dd></div>{% endif %}
+    {% if i.implied_move %}<div><dt>Implied move</dt><dd>{{ i.implied_move }}</dd></div>{% endif %}
+    {% if i.past_move %}<div><dt>Past moves</dt><dd>{{ i.past_move }}</dd></div>{% endif %}
+    {% if i.win_rate %}<div><dt>Model win rate</dt><dd>{{ i.win_rate }}</dd></div>{% endif %}
+    {% if i.ev %}<div><dt>Model EV per $1 risked</dt><dd>{{ i.ev }}</dd></div>{% endif %}
+  </dl>
+  {% if i.catalyst %}<p><strong>Catalyst:</strong> {{ i.catalyst }}</p>{% endif %}
+  {% if i.thesis %}<p><strong>Thesis:</strong> {{ i.thesis }}</p>{% endif %}
+  {% if i.target or i.stop or i.time_stop or i.plan %}
+  <ul class="plan">
+    {% if i.plan %}<li><strong>Timing:</strong> {{ i.plan }}</li>{% endif %}
+    {% if i.target %}<li><strong>Take profit:</strong> {{ i.target }}</li>{% endif %}
+    {% if i.stop %}<li><strong>Stop:</strong> {{ i.stop }}</li>{% endif %}
+    {% if i.time_stop %}<li><strong>Time stop:</strong> {{ i.time_stop }}</li>{% endif %}
+  </ul>
+  {% endif %}
+  {% if i.vol_note %}<p class="note"><strong>Volatility:</strong> {{ i.vol_note }}</p>{% endif %}
+  {% if i.watch %}<p class="note"><strong>Watch out:</strong> {{ i.watch }}</p>{% endif %}
+</article>

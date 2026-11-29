@@ -1,0 +1,10 @@
+# Market view each strategy expresses. Used for the colored label on each idea and the
+# "By market view" section of the Strategies page.
+- name: "Bullish"
+  blurb: "Pays if the stock rises."
+- name: "Bearish"
+  blurb: "Pays if the stock falls."
+- name: "Neutral"
+  blurb: "Pays if the stock stays inside a range, usually by selling rich premium."
+- name: "Big move"
+  blurb: "Pays if the stock moves a lot in either direction."

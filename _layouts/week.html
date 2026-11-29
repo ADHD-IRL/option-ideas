@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{% assign sorted = site.weeks | sort: "week_of" %}
+{% assign screen = page.ideas | where: "kind", "screen" | sort: "rank" %}
+{% assign earnings = page.ideas | where: "kind", "earnings" | sort: "rank" %}
+<article class="study">
+  <header class="study-hero">
+    <div class="wrap narrow">
+      <a class="back" href="{{ '/weeks/' | relative_url }}">&larr; All weeks</a>
+      <span class="pill">Week of {{ page.week_of | date: "%b %-d" }}</span>
+      <h1>{{ page.title }}</h1>
+      {% if page.top_pick %}<p class="passage">Top pick: {{ page.top_pick }}</p>{% endif %}
+      {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+      <div class="study-facts">
+        {% if page.priced %}<span>Priced from {{ page.priced }}</span>{% endif %}
+        <span>Posted {{ page.date | date: "%B %-d, %Y" }}</span>
+        <span>{{ screen.size }} setups, {{ earnings.size }} earnings plays</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap narrow">
+    {% include disclaimer.html priced=page.priced %}
+    <nav class="jump book-index">
+      {% if screen.size > 0 %}<a class="book-chip" href="#weekly-screen">Weekly screen</a>{% endif %}
+      {% if earnings.size > 0 %}<a class="book-chip" href="#earnings-plays">Earnings plays</a>{% endif %}
+      {% if page.events.size > 0 %}<a class="book-chip" href="#calendar">Calendar</a>{% endif %}
+      <a class="book-chip" href="#notes">Notes</a>
+    </nav>
+
+    {% if screen.size > 0 %}
+    <h2 class="section-h" id="weekly-screen">Weekly screen</h2>
+    <div class="ideas">{% for i in screen %}{% include idea.html idea=i %}{% endfor %}</div>
+    {% if page.screened_out.size > 0 %}
+    <div class="screened"><h3 class="side-h">Screened out</h3><ul>{% for s in page.screened_out %}<li>{{ s }}</li>{% endfor %}</ul></div>
+    {% endif %}
+    {% endif %}
+
+    {% if earnings.size > 0 %}
+    <h2 class="section-h" id="earnings-plays">Earnings plays</h2>
+    <div class="ideas">{% for i in earnings %}{% include idea.html idea=i %}{% endfor %}</div>
+    {% endif %}
+
+    {% if page.events.size > 0 %}
+    <h2 class="section-h" id="calendar">The week's calendar</h2>
+    <div class="prose"><table>
+      <thead><tr><th>Day</th><th>Time (ET)</th><th>Event</th><th>Bears on</th></tr></thead>
+      <tbody>{% for e in page.events %}<tr><td>{{ e.day }}</td><td>{{ e.time }}</td><td>{{ e.event }}</td><td>{{ e.bears_on }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% endif %}
+
+    <h2 class="section-h" id="notes">Notes</h2>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <nav class="wrap narrow prev-next" style="margin-top:32px">
+    {% for s in sorted %}{% if s.url == page.url %}
+      {% assign i = forloop.index0 %}
+      {% assign prev_i = i | minus: 1 %}
+      {% assign next_i = i | plus: 1 %}
+      {% if i > 0 %}<a class="pn prev" href="{{ sorted[prev_i].url | relative_url }}"><small>Earlier week</small>{{ sorted[prev_i].title }}</a>{% else %}<span></span>{% endif %}
+      {% if sorted[next_i] %}<a class="pn next" href="{{ sorted[next_i].url | relative_url }}"><small>Later week</small>{{ sorted[next_i].title }}</a>{% endif %}
+    {% endif %}{% endfor %}
+  </nav>
+</article>

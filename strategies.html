@@ -1,0 +1,53 @@
+---
+layout: default
+title: Strategies
+permalink: /strategies/
+---
+{% assign weeks = site.weeks | sort: "week_of" | reverse %}
+{% capture raw %}{% for w in weeks %}{% for i in w.ideas %}{{ i.strategy }}|{% endfor %}{% endfor %}{% endcapture %}
+{% assign strategies = raw | split: "|" | uniq | sort_natural %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>By strategy</h1>
+    <p>Every idea sorted by the options structure it uses, then by the market view behind it.</p>
+    <div class="book-index" style="margin:18px 0 0">
+      <a class="book-chip" href="#by-strategy">By strategy</a>
+      <a class="book-chip" href="#by-view">By market view</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-h" id="by-strategy">By strategy</h2>
+  <div class="topic-cloud">
+    {% for s in strategies %}
+      {% assign n = 0 %}{% for w in weeks %}{% for i in w.ideas %}{% if i.strategy == s %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
+      <a class="topic" href="#{{ s | slugify }}" style="--w: 3">{{ s }} <span>{{ n }}</span></a>
+    {% endfor %}
+  </div>
+  {% for s in strategies %}
+    {% assign blurb = "" %}{% for d in site.data.strategies %}{% if d.name == s %}{% assign blurb = d.blurb %}{% endif %}{% endfor %}
+    <div class="group" id="{{ s | slugify }}">
+      <h3 class="group-h">{{ s }}</h3>
+      {% if blurb != "" %}<p class="blurb">{{ blurb }}</p>{% endif %}
+      <ul class="list">
+        {% for w in weeks %}{% for i in w.ideas %}{% if i.strategy == s %}{% include idea-row.html idea=i week=w %}{% endif %}{% endfor %}{% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</section>
+
+<section class="wrap book-section">
+  <h2 class="section-h" id="by-view">By market view</h2>
+  {% for b in site.data.biases %}
+    {% capture items %}{% for w in weeks %}{% for i in w.ideas %}{% if i.bias == b.name %}{% include idea-row.html idea=i week=w %}{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+    {% assign n = items | split: "<li>" | size | minus: 1 %}
+    {% if n > 0 %}
+    <div class="group" id="view-{{ b.name | slugify }}">
+      <h3 class="group-h">{% include bias.html bias=b.name %} <span>{{ n }}</span></h3>
+      <p class="blurb">{{ b.blurb }}</p>
+      <ul class="list">{{ items }}</ul>
+    </div>
+    {% endif %}
+  {% endfor %}
+</section>

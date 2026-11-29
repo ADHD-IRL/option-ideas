@@ -1,0 +1,11 @@
+{% assign w = include.week %}
+<a class="card" href="{{ w.url | relative_url }}">
+  <span class="card-type">Week of {{ w.week_of | date: "%b %-d, %Y" }}</span>
+  <h3 class="card-title">{{ w.top_pick }}</h3>
+  {% if w.summary %}<p class="card-summary">{{ w.summary }}</p>{% endif %}
+  <span class="card-meta">
+    {% assign _t = "" | split: "" %}{% for i in w.ideas %}{% assign _t = _t | push: i.ticker %}{% endfor %}
+    {{ _t | uniq | slice: 0, 6 | join: " · " }}
+    <span class="dot">{{ w.ideas | size }} ideas</span>
+  </span>
+</a>

@@ -1,0 +1,34 @@
+---
+layout: default
+title: Tickers
+permalink: /tickers/
+---
+{% assign weeks = site.weeks | sort: "week_of" | reverse %}
+{% capture raw %}{% for w in weeks %}{% for i in w.ideas %}{{ i.ticker }}|{% endfor %}{% endfor %}{% endcapture %}
+{% assign tickers = raw | split: "|" | uniq | sort_natural %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>By ticker</h1>
+    <p>{{ tickers | size }} tickers. Every idea for each one, newest week first. Type to narrow the list.</p>
+    <input class="topic-filter" id="topic-filter" type="search" placeholder="Filter tickers" aria-label="Filter tickers">
+  </div>
+</section>
+<section class="wrap">
+  <div class="topic-cloud" id="topic-cloud">
+    {% for t in tickers %}
+      {% assign n = 0 %}{% for w in weeks %}{% for i in w.ideas %}{% if i.ticker == t %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
+      <a class="topic" href="#{{ t | slugify }}" data-name="{{ t | downcase }}" style="--w: {% if n > 6 %}6{% else %}{{ n }}{% endif %}">{{ t }} <span>{{ n }}</span></a>
+    {% endfor %}
+  </div>
+  <div class="topic-groups">
+  {% for t in tickers %}
+    {% assign co = "" %}{% for w in weeks %}{% for i in w.ideas %}{% if i.ticker == t and i.company and co == "" %}{% assign co = i.company %}{% endif %}{% endfor %}{% endfor %}
+    <div class="group" id="{{ t | slugify }}" data-name="{{ t | downcase }} {{ co | downcase }}">
+      <h3 class="group-h">{{ t }}{% if co != "" %} <small class="co">{{ co }}</small>{% endif %}</h3>
+      <ul class="list">
+        {% for w in weeks %}{% for i in w.ideas %}{% if i.ticker == t %}{% include idea-row.html idea=i week=w %}{% endif %}{% endfor %}{% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+  </div>
+</section>
