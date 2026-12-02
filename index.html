@@ -2,27 +2,27 @@
 layout: default
 title: Home
 ---
-{% assign weeks = site.weeks | sort: "week_of" | reverse %}
+{% assign weeks = site.weeks | concat: site.days | sort: "date" | reverse %}
 {% assign latest = weeks.first %}
-{% assign idea_n = 0 %}{% capture all_t %}{% for w in site.weeks %}{% assign idea_n = idea_n | plus: w.ideas.size %}{% for i in w.ideas %}{{ i.ticker }}|{% endfor %}{% endfor %}{% endcapture %}
+{% assign idea_n = 0 %}{% capture all_t %}{% for w in weeks %}{% assign idea_n = idea_n | plus: w.ideas.size %}{% for i in w.ideas %}{{ i.ticker }}|{% endfor %}{% endfor %}{% endcapture %}
 {% assign ticker_n = all_t | split: "|" | uniq | size %}
-{% capture all_s %}{% for w in site.weeks %}{% for i in w.ideas %}{{ i.strategy }}|{% endfor %}{% endfor %}{% endcapture %}
+{% capture all_s %}{% for w in weeks %}{% for i in w.ideas %}{{ i.strategy }}|{% endfor %}{% endfor %}{% endcapture %}
 {% assign strat_n = all_s | split: "|" | uniq | size %}
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">Weekly options research</p>
-    <h1>Short-term setups,<br><em>ranked every week.</em></h1>
+    <p class="eyebrow">Daily options research</p>
+    <h1>Short-term setups,<br><em>ranked every trading day.</em></h1>
     <p class="hero-sub">{{ site.tagline }}.</p>
     <form class="hero-search" action="{{ '/search/' | relative_url }}" method="get" role="search">
       <input type="search" name="q" placeholder="Search a ticker, strategy or catalyst" aria-label="Search ideas">
       <button type="submit">Search</button>
     </form>
     <div class="stats">
-      <a href="{{ '/weeks/' | relative_url }}"><strong>{{ site.weeks | size }}</strong><span>{% if site.weeks.size == 1 %}week{% else %}weeks{% endif %}</span></a>
+      <a href="{{ '/archive/' | relative_url }}"><strong>{{ weeks | size }}</strong><span>{% if weeks.size == 1 %}page{% else %}pages{% endif %}</span></a>
       <a href="{{ '/tickers/' | relative_url }}"><strong>{{ ticker_n }}</strong><span>tickers</span></a>
       <a href="{{ '/strategies/' | relative_url }}"><strong>{{ strat_n }}</strong><span>strategies</span></a>
-      <a href="{{ '/weeks/' | relative_url }}"><strong>{{ idea_n }}</strong><span>ideas</span></a>
+      <a href="{{ '/archive/' | relative_url }}"><strong>{{ idea_n }}</strong><span>ideas</span></a>
     </div>
   </div>
 </section>
@@ -30,13 +30,13 @@ title: Home
 <section class="wrap">
   {% include disclaimer.html priced=latest.priced %}
   {% if latest %}
-  <h2 class="section-h">This week: <a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+  <h2 class="section-h">Latest: <a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
   {% if latest.summary %}<p class="lede">{{ latest.summary }}</p>{% endif %}
   {% assign top = latest.ideas | where_exp: "i", "i.rank <= 2" %}
   <div class="cards">
     {% for i in top %}
     <a class="card" href="{{ latest.url | relative_url }}#{{ i.ticker | slugify }}-{{ i.kind }}">
-      <span class="card-type">{% if i.kind == "earnings" %}Earnings play{% else %}Weekly screen{% endif %} #{{ i.rank }}</span>
+      <span class="card-type">{% if i.kind == "earnings" %}Earnings play{% elsif latest.collection == "days" %}Daily screen{% else %}Weekly screen{% endif %} #{{ i.rank }}</span>
       <h3 class="card-title">{{ i.ticker }} {{ i.strategy | downcase }}</h3>
       <span class="card-passage">{{ i.legs }}{% if i.expiry %}, {{ i.expiry }}{% endif %}</span>
       <p class="card-summary">{% if i.est_price %}{{ i.est_price }}. {% endif %}{% if i.max_loss %}Max loss {{ i.max_loss }}.{% endif %}{% if i.max_gain %} Max gain {{ i.max_gain }}.{% endif %}</p>
@@ -44,16 +44,16 @@ title: Home
     </a>
     {% endfor %}
   </div>
-  <p class="more"><a href="{{ latest.url | relative_url }}">See the whole week &rarr;</a></p>
+  <p class="more"><a href="{{ latest.url | relative_url }}">See the whole page &rarr;</a></p>
   {% endif %}
 </section>
 
 <section class="wrap">
-  <h2 class="section-h">Every week, newest first</h2>
+  <h2 class="section-h">Every page, newest first</h2>
   <div class="cards">
     {% for w in weeks limit: 9 %}{% include week-card.html week=w %}{% endfor %}
   </div>
-  {% if weeks.size > 9 %}<p class="more"><a href="{{ '/weeks/' | relative_url }}">See all weeks &rarr;</a></p>{% endif %}
+  {% if weeks.size > 9 %}<p class="more"><a href="{{ '/archive/' | relative_url }}">See the whole archive &rarr;</a></p>{% endif %}
 </section>
 
 <section class="wrap testaments">

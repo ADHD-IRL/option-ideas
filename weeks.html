@@ -1,18 +1,12 @@
 ---
 layout: default
-title: Weeks
+title: Archive
 permalink: /weeks/
 ---
-{% assign weeks = site.weeks | sort: "week_of" | reverse %}
+<meta http-equiv="refresh" content="0; url={{ '/archive/' | relative_url }}">
 <section class="page-head">
   <div class="wrap">
-    <h1>Every week</h1>
-    <p>Newest first. Each week has the ranked screen, the earnings plays and the calendar of catalysts.</p>
-  </div>
-</section>
-<section class="wrap">
-  <p class="count">{{ weeks | size }} {% if weeks.size == 1 %}week{% else %}weeks{% endif %}</p>
-  <div class="cards">
-    {% for w in weeks %}{% include week-card.html week=w %}{% endfor %}
+    <h1>This list has moved</h1>
+    <p>Every page, daily and weekly, is now in <a href="{{ '/archive/' | relative_url }}">the archive</a>.</p>
   </div>
 </section>

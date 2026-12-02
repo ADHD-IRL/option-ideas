@@ -3,7 +3,7 @@ layout: default
 title: Strategies
 permalink: /strategies/
 ---
-{% assign weeks = site.weeks | sort: "week_of" | reverse %}
+{% assign weeks = site.weeks | concat: site.days | sort: "date" | reverse %}
 {% capture raw %}{% for w in weeks %}{% for i in w.ideas %}{{ i.strategy }}|{% endfor %}{% endfor %}{% endcapture %}
 {% assign strategies = raw | split: "|" | uniq | sort_natural %}
 <section class="page-head">

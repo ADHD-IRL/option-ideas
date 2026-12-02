@@ -1,2 +1,2 @@
 {% assign i = include.idea %}{% assign w = include.week %}
-<li><a href="{{ w.url | relative_url }}#{{ i.ticker | slugify }}-{{ i.kind }}">{{ i.ticker }} {{ i.strategy | downcase }}{% if i.expiry %}, {{ i.expiry }}{% endif %}</a><small>{{ w.week_of | date: "%b %-d" }} · {% if i.kind == "earnings" %}Earnings{% else %}Screen{% endif %}{% if i.verdict %} · {{ i.verdict }}{% endif %}</small></li>
+<li><a href="{{ w.url | relative_url }}#{{ i.ticker | slugify }}-{{ i.kind }}">{{ i.ticker }} {{ i.strategy | downcase }}{% if i.expiry %}, {{ i.expiry }}{% endif %}</a><small>{% include entry-label.html entry=w %} · {% if i.kind == "earnings" %}Earnings{% else %}Screen{% endif %}{% if i.verdict %} · {{ i.verdict }}{% endif %}</small></li>

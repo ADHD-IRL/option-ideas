@@ -29,7 +29,7 @@
       </button>
       <nav id="site-nav" class="site-nav">
         {% assign p = page.url %}
-        <a href="{{ '/weeks/' | relative_url }}" {% if p == '/weeks/' %}aria-current="page"{% endif %}>Weeks</a>
+        <a href="{{ '/archive/' | relative_url }}" {% if p == '/archive/' %}aria-current="page"{% endif %}>Archive</a>
         <a href="{{ '/tickers/' | relative_url }}" {% if p == '/tickers/' %}aria-current="page"{% endif %}>Tickers</a>
         <a href="{{ '/strategies/' | relative_url }}" {% if p == '/strategies/' %}aria-current="page"{% endif %}>Strategies</a>
         <a href="{{ '/search/' | relative_url }}" {% if p == '/search/' %}aria-current="page"{% endif %}>Search</a>
@@ -46,10 +46,10 @@
     {{ content }}
   </main>
 
-  {% assign _idea_n = 0 %}{% for w in site.weeks %}{% assign _idea_n = _idea_n | plus: w.ideas.size %}{% endfor %}
+  {% assign _entries = site.weeks | concat: site.days %}{% assign _idea_n = 0 %}{% for w in _entries %}{% assign _idea_n = _idea_n | plus: w.ideas.size %}{% endfor %}
   <footer class="site-footer">
     <div class="wrap">
-      <p>{{ site.weeks | size }} {% if site.weeks.size == 1 %}week{% else %}weeks{% endif %}, {{ _idea_n }} ideas. Research only, not financial advice. Premiums are model estimates, not live quotes. <a href="{{ '/about/' | relative_url }}">How these are built</a>.</p>
+      <p>{{ _entries | size }} {% if _entries.size == 1 %}page{% else %}pages{% endif %}, {{ _idea_n }} ideas. Research only, not financial advice. Premiums are model estimates, not live quotes. <a href="{{ '/about/' | relative_url }}">How these are built</a>.</p>
     </div>
   </footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}"></script>

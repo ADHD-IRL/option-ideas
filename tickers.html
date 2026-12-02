@@ -3,13 +3,13 @@ layout: default
 title: Tickers
 permalink: /tickers/
 ---
-{% assign weeks = site.weeks | sort: "week_of" | reverse %}
+{% assign weeks = site.weeks | concat: site.days | sort: "date" | reverse %}
 {% capture raw %}{% for w in weeks %}{% for i in w.ideas %}{{ i.ticker }}|{% endfor %}{% endfor %}{% endcapture %}
 {% assign tickers = raw | split: "|" | uniq | sort_natural %}
 <section class="page-head">
   <div class="wrap">
     <h1>By ticker</h1>
-    <p>{{ tickers | size }} tickers. Every idea for each one, newest week first. Type to narrow the list.</p>
+    <p>{{ tickers | size }} tickers. Every idea for each one, newest first. Type to narrow the list.</p>
     <input class="topic-filter" id="topic-filter" type="search" placeholder="Filter tickers" aria-label="Filter tickers">
   </div>
 </section>

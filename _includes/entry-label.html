@@ -1,0 +1,1 @@
+{% assign _e = include.entry %}{% if _e.collection == "days" %}{% if include.year %}{{ _e.date | date: "%a %b %-d, %Y" }}{% else %}{{ _e.date | date: "%a %b %-d" }}{% endif %}{% else %}Week of {% if include.year %}{{ _e.week_of | date: "%b %-d, %Y" }}{% else %}{{ _e.week_of | date: "%b %-d" }}{% endif %}{% endif %}

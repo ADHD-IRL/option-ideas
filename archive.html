@@ -1,0 +1,18 @@
+---
+layout: default
+title: Archive
+permalink: /archive/
+---
+{% assign entries = site.weeks | concat: site.days | sort: "date" | reverse %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>Every page</h1>
+    <p>Newest first. Each trading day has its ranked screen, earnings plays and calendar of catalysts. The weekly pages from before daily posting are here too.</p>
+  </div>
+</section>
+<section class="wrap">
+  <p class="count">{{ entries | size }} {% if entries.size == 1 %}page{% else %}pages{% endif %}</p>
+  <div class="cards">
+    {% for w in entries %}{% include week-card.html week=w %}{% endfor %}
+  </div>
+</section>

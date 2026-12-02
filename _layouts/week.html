@@ -1,14 +1,15 @@
 ---
 layout: default
 ---
-{% assign sorted = site.weeks | sort: "week_of" %}
+{% assign sorted = site.weeks | concat: site.days | sort: "date" %}
+{% if page.collection == "days" %}{% assign is_day = true %}{% else %}{% assign is_day = false %}{% endif %}
 {% assign screen = page.ideas | where: "kind", "screen" | sort: "rank" %}
 {% assign earnings = page.ideas | where: "kind", "earnings" | sort: "rank" %}
 <article class="study">
   <header class="study-hero">
     <div class="wrap narrow">
-      <a class="back" href="{{ '/weeks/' | relative_url }}">&larr; All weeks</a>
-      <span class="pill">Week of {{ page.week_of | date: "%b %-d" }}</span>
+      <a class="back" href="{{ '/archive/' | relative_url }}">&larr; All pages</a>
+      <span class="pill">{% if is_day %}Daily ideas, {% endif %}{% include entry-label.html entry=page %}</span>
       <h1>{{ page.title }}</h1>
       {% if page.top_pick %}<p class="passage">Top pick: {{ page.top_pick }}</p>{% endif %}
       {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
@@ -23,14 +24,14 @@ layout: default
   <div class="wrap narrow">
     {% include disclaimer.html priced=page.priced %}
     <nav class="jump book-index">
-      {% if screen.size > 0 %}<a class="book-chip" href="#weekly-screen">Weekly screen</a>{% endif %}
+      {% if screen.size > 0 %}<a class="book-chip" href="#weekly-screen">{% if is_day %}Screen{% else %}Weekly screen{% endif %}</a>{% endif %}
       {% if earnings.size > 0 %}<a class="book-chip" href="#earnings-plays">Earnings plays</a>{% endif %}
       {% if page.events.size > 0 %}<a class="book-chip" href="#calendar">Calendar</a>{% endif %}
       <a class="book-chip" href="#notes">Notes</a>
     </nav>
 
     {% if screen.size > 0 %}
-    <h2 class="section-h" id="weekly-screen">Weekly screen</h2>
+    <h2 class="section-h" id="weekly-screen">{% if is_day %}Today's screen{% else %}Weekly screen{% endif %}</h2>
     <div class="ideas">{% for i in screen %}{% include idea.html idea=i %}{% endfor %}</div>
     {% if page.screened_out.size > 0 %}
     <div class="screened"><h3 class="side-h">Screened out</h3><ul>{% for s in page.screened_out %}<li>{{ s }}</li>{% endfor %}</ul></div>
@@ -43,7 +44,7 @@ layout: default
     {% endif %}
 
     {% if page.events.size > 0 %}
-    <h2 class="section-h" id="calendar">The week's calendar</h2>
+    <h2 class="section-h" id="calendar">{% if is_day %}The day's calendar{% else %}The week's calendar{% endif %}</h2>
     <div class="prose"><table>
       <thead><tr><th>Day</th><th>Time (ET)</th><th>Event</th><th>Bears on</th></tr></thead>
       <tbody>{% for e in page.events %}<tr><td>{{ e.day }}</td><td>{{ e.time }}</td><td>{{ e.event }}</td><td>{{ e.bears_on }}</td></tr>{% endfor %}</tbody>
@@ -61,8 +62,8 @@ layout: default
       {% assign i = forloop.index0 %}
       {% assign prev_i = i | minus: 1 %}
       {% assign next_i = i | plus: 1 %}
-      {% if i > 0 %}<a class="pn prev" href="{{ sorted[prev_i].url | relative_url }}"><small>Earlier week</small>{{ sorted[prev_i].title }}</a>{% else %}<span></span>{% endif %}
-      {% if sorted[next_i] %}<a class="pn next" href="{{ sorted[next_i].url | relative_url }}"><small>Later week</small>{{ sorted[next_i].title }}</a>{% endif %}
+      {% if i > 0 %}<a class="pn prev" href="{{ sorted[prev_i].url | relative_url }}"><small>Earlier</small>{{ sorted[prev_i].title }}</a>{% else %}<span></span>{% endif %}
+      {% if sorted[next_i] %}<a class="pn next" href="{{ sorted[next_i].url | relative_url }}"><small>Later</small>{{ sorted[next_i].title }}</a>{% endif %}
     {% endif %}{% endfor %}
   </nav>
 </article>

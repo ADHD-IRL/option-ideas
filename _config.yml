@@ -1,6 +1,6 @@
 title: "Options Ideas"
-tagline: "Short-term options setups and earnings plays, one page per week"
-description: "Mark's weekly options research: ranked setups, earnings plays and the week's catalysts. Research only, not financial advice."
+tagline: "Short-term options setups and earnings plays, one page per trading day"
+description: "Mark's daily options research: ranked setups, earnings plays and the day's catalysts. Research only, not financial advice."
 baseurl: "/option-ideas"
 url: ""
 markdown: kramdown
@@ -14,11 +14,19 @@ collections:
   weeks:
     output: true
     permalink: /weeks/:name/
+  days:
+    output: true
+    permalink: /days/:name/
 
 defaults:
   - scope:
       path: ""
       type: weeks
+    values:
+      layout: week
+  - scope:
+      path: ""
+      type: days
     values:
       layout: week
 

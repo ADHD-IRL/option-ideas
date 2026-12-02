@@ -1,6 +1,6 @@
 {% assign w = include.week %}
 <a class="card" href="{{ w.url | relative_url }}">
-  <span class="card-type">Week of {{ w.week_of | date: "%b %-d, %Y" }}</span>
+  <span class="card-type">{% include entry-label.html entry=w year=true %}</span>
   <h3 class="card-title">{{ w.top_pick }}</h3>
   {% if w.summary %}<p class="card-summary">{{ w.summary }}</p>{% endif %}
   <span class="card-meta">
