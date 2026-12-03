@@ -16,7 +16,7 @@ layout: default
       <div class="study-facts">
         {% if page.priced %}<span>Priced from {{ page.priced }}</span>{% endif %}
         <span>Posted {{ page.date | date: "%B %-d, %Y" }}</span>
-        <span>{{ screen.size }} setups, {{ earnings.size }} earnings plays</span>
+        <span>{% if screen.size > 0 %}{{ screen.size }} {% if screen.size == 1 %}setup{% else %}setups{% endif %}{% endif %}{% if screen.size > 0 and earnings.size > 0 %}, {% endif %}{% if earnings.size > 0 %}{{ earnings.size }} earnings {% if earnings.size == 1 %}play{% else %}plays{% endif %}{% endif %}</span>
       </div>
     </div>
   </header>
