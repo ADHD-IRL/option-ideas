@@ -305,4 +305,6 @@ img { max-width: 100%; height: auto; }
   .cal td.cal-on { margin-top: 4px; font-size: .85rem; color: var(--muted); }
   .cal td.cal-on:empty { display: none; }
   .cal-label { display: inline; font-weight: 600; }
+  .list li { flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 0; }
+  .list small { white-space: normal; }
 }
