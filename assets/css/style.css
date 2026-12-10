@@ -269,3 +269,40 @@ img { max-width: 100%; height: auto; }
 .screened { margin: 18px 0 0; padding: 14px 16px; border-radius: 12px; border: 1px dashed var(--line); }
 .screened ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .92rem; }
 .list li a { overflow-wrap: anywhere; }
+
+/* Phone layout */
+.cal-label { display: none; }
+.idea { overflow-wrap: break-word; }
+@media (max-width: 600px) {
+  .hero { padding: 52px 0 40px; }
+  .study-hero { padding: 24px 0 20px; }
+  .back { padding: 6px 0; margin-bottom: 8px; }
+  .pill { margin-left: 6px; }
+  .lede { font-size: 1.03rem; }
+  .section-h { font-size: 1.4rem; margin: 36px 0 14px; }
+  .book-chip { padding: 8px 14px; font-size: .9rem; }
+  .strategy { padding: 6px 10px; }
+  .idea { padding: 16px 14px; }
+  .idea-head h3 { font-size: 1.3rem; }
+  .legs { font-size: .98rem; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .facts .wide { grid-column: 1 / -1; }
+  .facts dt { font-size: .72rem; }
+  .facts dd { font-size: .93rem; }
+  .screened { padding: 12px 14px; }
+  .chip { padding: 8px 14px; }
+  .sort select, .topic-filter, .big-search, .hero-search input { font-size: 16px; }
+  .prose { font-size: 1rem; }
+  /* Calendar: one card per row instead of a four-column table */
+  .prose table.cal { display: block; overflow: visible; border: 0; font-size: .95rem; }
+  .cal thead { display: none; }
+  .cal tbody, .cal tr, .cal td { display: block; }
+  .cal tr { padding: 10px 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .prose .cal td { border: 0; padding: 0; }
+  .prose .cal td.cal-day, .prose .cal td.cal-time { display: inline; font-weight: 600; color: var(--accent); }
+  .cal td.cal-day::after { content: ", "; }
+  .cal td.cal-event { margin-top: 2px; }
+  .cal td.cal-on { margin-top: 4px; font-size: .85rem; color: var(--muted); }
+  .cal td.cal-on:empty { display: none; }
+  .cal-label { display: inline; font-weight: 600; }
+}

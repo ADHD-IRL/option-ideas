@@ -45,9 +45,9 @@ layout: default
 
     {% if page.events.size > 0 %}
     <h2 class="section-h" id="calendar">{% if is_day %}The day's calendar{% else %}The week's calendar{% endif %}</h2>
-    <div class="prose"><table>
+    <div class="prose"><table class="cal">
       <thead><tr><th>Day</th><th>Time (ET)</th><th>Event</th><th>Bears on</th></tr></thead>
-      <tbody>{% for e in page.events %}<tr><td>{{ e.day }}</td><td>{{ e.time }}</td><td>{{ e.event }}</td><td>{{ e.bears_on }}</td></tr>{% endfor %}</tbody>
+      <tbody>{% for e in page.events %}<tr><td class="cal-day">{{ e.day }}</td><td class="cal-time">{{ e.time }}</td><td class="cal-event">{{ e.event }}</td><td class="cal-on">{% if e.bears_on and e.bears_on != "" %}<span class="cal-label">Bears on </span>{{ e.bears_on }}{% endif %}</td></tr>{% endfor %}</tbody>
     </table></div>
     {% endif %}
 

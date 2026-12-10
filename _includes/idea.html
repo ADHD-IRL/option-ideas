@@ -9,15 +9,15 @@
   </header>
   {% if i.legs %}<p class="legs">{{ i.legs }}{% if i.expiry %} <span>· {{ i.expiry }}</span>{% endif %}</p>{% endif %}
   <dl class="facts">
-    {% if i.reports %}<div><dt>Reports</dt><dd>{{ i.reports }}</dd></div>{% endif %}
-    {% if i.spot %}<div><dt>Stock price</dt><dd>{{ i.spot }}</dd></div>{% endif %}
+    {% if i.reports %}<div class="wide"><dt>Reports</dt><dd>{{ i.reports }}</dd></div>{% endif %}
+    {% if i.spot %}<div class="wide"><dt>Stock price</dt><dd>{{ i.spot }}</dd></div>{% endif %}
     {% if i.est_price %}<div><dt>Est. price</dt><dd>{{ i.est_price }}</dd></div>{% endif %}
     {% if i.max_loss %}<div><dt>Max loss</dt><dd>{{ i.max_loss }}</dd></div>{% endif %}
     {% if i.max_gain %}<div><dt>Max gain</dt><dd>{{ i.max_gain }}</dd></div>{% endif %}
     {% if i.breakeven %}<div><dt>Breakeven</dt><dd>{{ i.breakeven }}</dd></div>{% endif %}
     {% if i.reward_risk %}<div><dt>Reward to risk</dt><dd>{{ i.reward_risk }}</dd></div>{% endif %}
     {% if i.implied_move %}<div><dt>Implied move</dt><dd>{{ i.implied_move }}</dd></div>{% endif %}
-    {% if i.past_move %}<div><dt>Past moves</dt><dd>{{ i.past_move }}</dd></div>{% endif %}
+    {% if i.past_move %}<div class="wide"><dt>Past moves</dt><dd>{{ i.past_move }}</dd></div>{% endif %}
     {% if i.win_rate %}<div><dt>Model win rate</dt><dd>{{ i.win_rate }}</dd></div>{% endif %}
     {% if i.ev %}<div><dt>Model EV per $1 risked</dt><dd>{{ i.ev }}</dd></div>{% endif %}
   </dl>
