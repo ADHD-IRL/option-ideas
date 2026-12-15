@@ -308,3 +308,36 @@ img { max-width: 100%; height: auto; }
   .list li { flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 0; }
   .list small { white-space: normal; }
 }
+
+/* Scorecard */
+.sc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 20px 0 8px; }
+.sc-stats div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.sc-stats strong { display: block; font: 600 1.5rem/1.1 var(--serif); }
+.sc-stats span { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.prose td.num, .prose th.num { white-space: nowrap; }
+.pos { color: var(--bull); font-weight: 600; }
+.neg { color: var(--bear); font-weight: 600; }
+.sc-notes { margin: 18px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.sc-notes summary { cursor: pointer; font: 600 1.02rem var(--serif); padding: 4px 0; }
+.sc-notes h4 { margin: 1em 0 .3em; color: var(--muted); }
+.sc-notes ul { font-size: .94rem; }
+.sc-src { color: var(--muted); font-size: .88rem; margin-top: 2em; }
+.sc-home { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, var(--surface), var(--surface-2)); color: var(--text); text-decoration: none; margin: 8px 0 0; }
+.sc-home strong { font: 600 1.15rem var(--serif); display: block; }
+.sc-home span { color: var(--muted); font-size: .94rem; }
+.sc-home em { font-style: normal; color: var(--accent); font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) {
+  .sc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-stats strong { font-size: 1.3rem; }
+  /* Score tables: one card per row, each cell labeled */
+  .prose table.score { display: block; overflow: visible; border: 0; font-size: .93rem; }
+  .score thead { display: none; }
+  .score tbody, .score tr, .score td { display: block; }
+  .score tr { padding: 10px 12px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .prose .score td { border: 0; padding: 1px 0; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  .prose .score td::before { content: attr(data-label); color: var(--muted); font-weight: 500; text-align: left; flex: 0 0 auto; max-width: 48%; }
+  .prose .score td.sc-key { display: block; text-align: left; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
+  .prose .score td.sc-key::before { content: none; }
+  .prose .score td.sc-key::after { content: ""; }
+  .prose .sc-trades td.sc-key::before, .prose .sc-open td.sc-key::before { content: "#"; display: inline; }
+}

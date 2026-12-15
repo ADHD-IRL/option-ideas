@@ -1,0 +1,228 @@
+---
+layout: default
+title: Scorecard
+permalink: /scorecard/
+description: "How the suggested options trades from Nov 29 to Dec 15 would have done, scored by their own rules with model prices."
+---
+<section class="page-head">
+  <div class="wrap">
+    <h1>Scorecard, Nov 29 to Dec 15</h1>
+    <p>Selling premium around earnings worked and buying it did not: condors and credit spreads made money, while straddles lost most of what they risked.</p>
+    <div class="book-index" style="margin:18px 0 0">
+      <a class="book-chip" href="#overall">Results</a>
+      <a class="book-chip" href="#earnings-moves">Earnings moves</a>
+      <a class="book-chip" href="#closed">Every trade</a>
+      <a class="book-chip" href="#open">Still open</a>
+      <a class="book-chip" href="#method">How it was scored</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap narrow">
+<div class="prose">
+
+<aside class="disclaimer" role="note">
+  <strong>Research only, not financial advice. No trades were placed.</strong>
+  Stock prices are real, but every option price here is a model estimate, not a real fill. Commissions and bid and ask spreads are not included. The Oracle condor is not settled.
+</aside>
+
+<div class="sc-stats">
+  <div><strong>34</strong><span>closed trades</span></div>
+  <div><strong>47%</strong><span>won (16 of 34)</span></div>
+  <div><strong class="neg">-$7,021</strong><span>est. P/L, 1 contract each</span></div>
+  <div><strong class="neg">-$1,706</strong><span>est. P/L, $500 risk each</span></div>
+</div>
+
+<h2 id="overall">Overall results</h2>
+<p>34 trades reached their exit by Dec 14: 16 won and 18 lost. Trading one contract of each would have lost an estimated $7,021, and three bought straddles (MongoDB, Snowflake, Costco) account for $6,593 of that loss. If every trade had risked the same $500, the total would be about -$1,706, an average of -10% of the amount at risk per trade.</p>
+
+<h3>By strategy</h3>
+<table class="score sc-strat">
+<thead><tr><th>Strategy</th><th>Trades</th><th>Wins</th><th>Est. P/L, 1 contract each</th><th>Avg. return on risk</th></tr></thead><tbody>
+<tr><td data-label="Strategy" class="sc-key">Iron condor (sold)</td><td data-label="Trades">13</td><td data-label="Wins">9</td><td data-label="Est. P/L, 1 contract each" class="num pos">+$853</td><td data-label="Avg. return on risk" class="num pos">+12%</td></tr>
+<tr><td data-label="Strategy" class="sc-key">Credit spread (sold)</td><td data-label="Trades">7</td><td data-label="Wins">5</td><td data-label="Est. P/L, 1 contract each" class="num pos">+$208</td><td data-label="Avg. return on risk" class="num pos">+5%</td></tr>
+<tr><td data-label="Strategy" class="sc-key">Debit spread (bought)</td><td data-label="Trades">4</td><td data-label="Wins">1</td><td data-label="Est. P/L, 1 contract each" class="num neg">-$31</td><td data-label="Avg. return on risk" class="num">0%</td></tr>
+<tr><td data-label="Strategy" class="sc-key">Call calendar</td><td data-label="Trades">2</td><td data-label="Wins">0</td><td data-label="Est. P/L, 1 contract each" class="num neg">-$632</td><td data-label="Avg. return on risk" class="num neg">-46%</td></tr>
+<tr><td data-label="Strategy" class="sc-key">Straddle or strangle (bought)</td><td data-label="Trades">8</td><td data-label="Wins">1</td><td data-label="Est. P/L, 1 contract each" class="num neg">-$7,418</td><td data-label="Avg. return on risk" class="num neg">-55%</td></tr>
+<tr><td data-label="Strategy" class="sc-key">All closed trades</td><td data-label="Trades">34</td><td data-label="Wins">16</td><td data-label="Est. P/L, 1 contract each" class="num neg">-$7,021</td><td data-label="Avg. return on risk" class="num neg">-10%</td></tr>
+</tbody></table>
+
+<ul>
+  <li><strong>Best:</strong> SPY Dec 18 715/690 put spread, +$552, and the NetApp earnings condor, +$462.</li>
+  <li><strong>Worst:</strong> MongoDB 320 straddle, -$2,852, Snowflake strangle, -$2,261, and Costco strangle, -$1,481.</li>
+  <li><strong>Still open:</strong> 8 longer-dated trades, marked at the Dec 14 close, come to about -$41 combined. The Oracle condor from Dec 14 looks like a win of about +$85 from the Dec 15 premarket price, but it is not settled.</li>
+</ul>
+
+<h2 id="earnings-moves">Earnings moves against what options priced</h2>
+<p>In 20 of 22 earnings reports, the stock opened the next morning inside the move options had priced. That is why sold condors and credit spreads mostly won and bought straddles mostly lost. The two big misses were GitLab (up 22.8%) and AeroVironment (up 18.2%).</p>
+<table class="score sc-earn">
+<thead><tr><th>First trading day after report</th><th>Company</th><th>Move options priced</th><th>Actual move at the open</th><th>Move by that day&#x27;s close</th></tr></thead><tbody>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 2</td><td data-label="Company">GitLab (GTLB)</td><td data-label="Move options priced">14.7%</td><td data-label="Actual move at the open" class="num pos">+22.8%</td><td data-label="Move by that day&#x27;s close" class="num pos">+12.9%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 2</td><td data-label="Company">MongoDB (MDB)</td><td data-label="Move options priced">16.6%</td><td data-label="Actual move at the open" class="num neg">-12.1%</td><td data-label="Move by that day&#x27;s close" class="num neg">-19.4%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 2</td><td data-label="Company">Marvell (MRVL)</td><td data-label="Move options priced">13.7%</td><td data-label="Actual move at the open" class="num neg">-5.8%</td><td data-label="Move by that day&#x27;s close" class="num pos">+0.2%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 2</td><td data-label="Company">NetApp (NTAP)</td><td data-label="Move options priced">14.5%</td><td data-label="Actual move at the open" class="num neg">-6.0%</td><td data-label="Move by that day&#x27;s close" class="num neg">-6.8%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 3</td><td data-label="Company">Salesforce (CRM)</td><td data-label="Move options priced">10.5%</td><td data-label="Actual move at the open" class="num neg">-10.4%</td><td data-label="Move by that day&#x27;s close" class="num neg">-4.9%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 3</td><td data-label="Company">Snowflake (SNOW)</td><td data-label="Move options priced">14.7%</td><td data-label="Actual move at the open" class="num pos">+2.6%</td><td data-label="Move by that day&#x27;s close" class="num neg">-5.1%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 4</td><td data-label="Company">Guidewire (GWRE)</td><td data-label="Move options priced">16.1%</td><td data-label="Actual move at the open" class="num neg">-6.0%</td><td data-label="Move by that day&#x27;s close" class="num neg">-7.9%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 4</td><td data-label="Company">Samsara (IOT)</td><td data-label="Move options priced">13.5%</td><td data-label="Actual move at the open" class="num neg">-0.9%</td><td data-label="Move by that day&#x27;s close" class="num pos">+2.9%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 4</td><td data-label="Company">UiPath (PATH)</td><td data-label="Move options priced">12.8%</td><td data-label="Actual move at the open" class="num neg">-6.2%</td><td data-label="Move by that day&#x27;s close" class="num neg">-8.5%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 4</td><td data-label="Company">Veeva (VEEV)</td><td data-label="Move options priced">12.1%</td><td data-label="Actual move at the open" class="num neg">-8.9%</td><td data-label="Move by that day&#x27;s close" class="num pos">+2.7%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 9</td><td data-label="Company">AeroVironment (AVAV)</td><td data-label="Move options priced">15.2%</td><td data-label="Actual move at the open" class="num pos">+18.2%</td><td data-label="Move by that day&#x27;s close" class="num pos">+33.8%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 9</td><td data-label="Company">GameStop (GME)</td><td data-label="Move options priced">8.3%</td><td data-label="Actual move at the open" class="num neg">-2.1%</td><td data-label="Move by that day&#x27;s close" class="num neg">-0.3%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 9</td><td data-label="Company">Synopsys (SNPS)</td><td data-label="Move options priced">10.3%</td><td data-label="Actual move at the open" class="num pos">+7.4%</td><td data-label="Move by that day&#x27;s close" class="num pos">+8.9%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 10</td><td data-label="Company">Adobe (ADBE)</td><td data-label="Move options priced">10.1%</td><td data-label="Actual move at the open" class="num neg">-5.0%</td><td data-label="Move by that day&#x27;s close" class="num neg">-2.0%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 10</td><td data-label="Company">Broadcom (AVGO)</td><td data-label="Move options priced">9.8%</td><td data-label="Actual move at the open" class="num pos">+2.4%</td><td data-label="Move by that day&#x27;s close" class="num pos">+2.0%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 10</td><td data-label="Company">Ciena (CIEN)</td><td data-label="Move options priced">15.0%</td><td data-label="Actual move at the open" class="num neg">-6.5%</td><td data-label="Move by that day&#x27;s close" class="num neg">-11.6%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 10</td><td data-label="Company">Jack in the Box (JACK)</td><td data-label="Move options priced">21.6%</td><td data-label="Actual move at the open" class="num neg">-0.5%</td><td data-label="Move by that day&#x27;s close" class="num pos">+10.1%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 10</td><td data-label="Company">Vail Resorts (MTN)</td><td data-label="Move options priced">8.7%</td><td data-label="Actual move at the open" class="num pos">+0.2%</td><td data-label="Move by that day&#x27;s close" class="num neg">-3.8%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 10</td><td data-label="Company">Uranium Energy (UEC)</td><td data-label="Move options priced">10.0%</td><td data-label="Actual move at the open" class="num neg">-5.0%</td><td data-label="Move by that day&#x27;s close" class="num neg">-15.8%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 11</td><td data-label="Company">Costco (COST)</td><td data-label="Move options priced">3.4%</td><td data-label="Actual move at the open" class="num pos">+0.3%</td><td data-label="Move by that day&#x27;s close" class="num neg">-1.6%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 11</td><td data-label="Company">Planet Labs (PL)</td><td data-label="Move options priced">16.7%</td><td data-label="Actual move at the open" class="num neg">-10.6%</td><td data-label="Move by that day&#x27;s close" class="num neg">-4.1%</td></tr>
+<tr><td data-label="First trading day after report" class="sc-key">Dec 11</td><td data-label="Company">RH (RH)</td><td data-label="Move options priced">13.0%</td><td data-label="Actual move at the open" class="num neg">-7.3%</td><td data-label="Move by that day&#x27;s close" class="num neg">-22.6%</td></tr>
+</tbody></table>
+<p>Salesforce came close to its priced move at the open, which is what hurt both Salesforce condors. GameStop, Uranium Energy and RH kept falling after the exit; the trades were scored at the planned exit, not the later move.</p>
+
+<h2 id="closed">Every closed trade</h2>
+<p>P/L is per contract (100 shares), estimated with a pricing model from real stock prices. Return on risk is P/L divided by the most the trade could lose. "Re-centered" means the idea said to move its strikes to the price at entry.</p>
+<table class="score sc-trades">
+<thead><tr><th>#</th><th>Idea</th><th>Trade</th><th>Entry price (est.)</th><th>Stock, entry to exit</th><th>Exit</th><th>Est. P/L</th><th>Return on risk</th></tr></thead><tbody>
+<tr><td data-label="#" class="sc-key">1</td><td data-label="Idea">Nov 29</td><td data-label="Trade">SPY Dec 18 715/690 put spread</td><td data-label="Entry price (est.)">$5.48 debit</td><td data-label="Stock, entry to exit">731.83 to 703.50</td><td data-label="Exit">Dec 10 close, target</td><td data-label="Est. P/L" class="num pos">+$552</td><td data-label="Return on risk" class="num pos">+101%</td></tr>
+<tr><td data-label="#" class="sc-key">2</td><td data-label="Idea">Nov 29</td><td data-label="Trade">NVDA 150 call calendar, sell Dec 4, buy Dec 18</td><td data-label="Entry price (est.)">$3.12 debit</td><td data-label="Stock, entry to exit">147.32 to 138.81</td><td data-label="Exit">Dec 4 close, stop</td><td data-label="Est. P/L" class="num neg">-$172</td><td data-label="Return on risk" class="num neg">-55%</td></tr>
+<tr><td data-label="#" class="sc-key">3</td><td data-label="Idea">Nov 29</td><td data-label="Trade">AMZN Dec 11 255/270 call spread</td><td data-label="Entry price (est.)">$5.27 debit</td><td data-label="Stock, entry to exit">256.69 to 259.43</td><td data-label="Exit">Dec 8 close, planned exit</td><td data-label="Est. P/L" class="num neg">-$13</td><td data-label="Return on risk" class="num neg">-3%</td></tr>
+<tr><td data-label="#" class="sc-key">4</td><td data-label="Idea">Nov 29</td><td data-label="Trade">TSLA Dec 11 420/460 call spread</td><td data-label="Entry price (est.)">$6.79 debit</td><td data-label="Stock, entry to exit">415.02 to 410.65</td><td data-label="Exit">Dec 4 close, planned exit</td><td data-label="Est. P/L" class="num neg">-$328</td><td data-label="Return on risk" class="num neg">-48%</td></tr>
+<tr><td data-label="#" class="sc-key">5</td><td data-label="Idea">Nov 29</td><td data-label="Trade">NTAP Dec 4 145/155/190/200 condor (top pick)</td><td data-label="Entry price (est.)">$4.73 credit</td><td data-label="Stock, entry to exit">179.74 to 168.99</td><td data-label="Exit">Dec 2 open, planned exit</td><td data-label="Est. P/L" class="num pos">+$462</td><td data-label="Return on risk" class="num pos">+88%</td></tr>
+<tr><td data-label="#" class="sc-key">6</td><td data-label="Idea">Nov 29</td><td data-label="Trade">CRM Dec 4 172.5/182.5/212.5/222.5 condor</td><td data-label="Entry price (est.)">$4.43 credit</td><td data-label="Stock, entry to exit">192.37 to 172.44</td><td data-label="Exit">Dec 3 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$429</td><td data-label="Return on risk" class="num neg">-77%</td></tr>
+<tr><td data-label="#" class="sc-key">7</td><td data-label="Idea">Nov 29</td><td data-label="Trade">VEEV Dec 4 235/245/300/310 condor</td><td data-label="Entry price (est.)">$4.32 credit</td><td data-label="Stock, entry to exit">267.48 to 243.77</td><td data-label="Exit">Dec 4 open, planned exit</td><td data-label="Est. P/L" class="num pos">+$281</td><td data-label="Return on risk" class="num pos">+49%</td></tr>
+<tr><td data-label="#" class="sc-key">8</td><td data-label="Idea">Nov 29</td><td data-label="Trade">GTLB Dec 4 condor, about 39/42/53/56</td><td data-label="Entry price (est.)">$1.18 credit</td><td data-label="Stock, entry to exit">47.57 to 58.42</td><td data-label="Exit">Dec 2 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$134</td><td data-label="Return on risk" class="num neg">-80%</td></tr>
+<tr><td data-label="#" class="sc-key">9</td><td data-label="Idea">Nov 29</td><td data-label="Trade">MDB Dec 4 320 straddle</td><td data-label="Entry price (est.)">$53.12 debit</td><td data-label="Stock, entry to exit">336.00 to 295.41</td><td data-label="Exit">Dec 2 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$2,852</td><td data-label="Return on risk" class="num neg">-54%</td></tr>
+<tr><td data-label="#" class="sc-key">10</td><td data-label="Idea">Nov 29</td><td data-label="Trade">IOT Dec 4 33/35/45/47 condor (small or skip)</td><td data-label="Entry price (est.)">$0.75 credit</td><td data-label="Stock, entry to exit">41.82 to 41.45</td><td data-label="Exit">Dec 4 open, planned exit</td><td data-label="Est. P/L" class="num pos">+$75</td><td data-label="Return on risk" class="num pos">+60%</td></tr>
+<tr><td data-label="#" class="sc-key">11</td><td data-label="Idea">Nov 29</td><td data-label="Trade">MRVL Dec 4 115/122.5/160/167.5 condor (pass or small)</td><td data-label="Entry price (est.)">$2.64 credit</td><td data-label="Stock, entry to exit">153.67 to 144.70</td><td data-label="Exit">Dec 2 open, planned exit</td><td data-label="Est. P/L" class="num pos">+$256</td><td data-label="Return on risk" class="num pos">+53%</td></tr>
+<tr><td data-label="#" class="sc-key">13</td><td data-label="Idea">Dec 2</td><td data-label="Trade">CRM Dec 4 167.5/175/212.5/220 condor (top pick)</td><td data-label="Entry price (est.)">$2.84 credit</td><td data-label="Stock, entry to exit">192.37 to 172.44</td><td data-label="Exit">Dec 3 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$2</td><td data-label="Return on risk" class="num">0%</td></tr>
+<tr><td data-label="#" class="sc-key">14</td><td data-label="Idea">Dec 2</td><td data-label="Trade">SNOW Dec 4 280 put / 320 call strangle</td><td data-label="Entry price (est.)">$23.50 debit</td><td data-label="Stock, entry to exit">298.75 to 306.61</td><td data-label="Exit">Dec 3 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$2,261</td><td data-label="Return on risk" class="num neg">-96%</td></tr>
+<tr><td data-label="#" class="sc-key">15</td><td data-label="Idea">Dec 2</td><td data-label="Trade">AVGO 340 call calendar, sell Dec 4, buy Dec 11</td><td data-label="Entry price (est.)">$12.70 debit</td><td data-label="Stock, entry to exit">340.04 to 317.18</td><td data-label="Exit">Dec 4 close, stop</td><td data-label="Est. P/L" class="num neg">-$460</td><td data-label="Return on risk" class="num neg">-36%</td></tr>
+<tr><td data-label="#" class="sc-key">16</td><td data-label="Idea">Dec 2</td><td data-label="Trade">MRVL Dec 11 140/130 put spread</td><td data-label="Entry price (est.)">$2.45 credit</td><td data-label="Stock, entry to exit">144.70 to 153.92</td><td data-label="Exit">Dec 2 close, target</td><td data-label="Est. P/L" class="num pos">+$123</td><td data-label="Return on risk" class="num pos">+16%</td></tr>
+<tr><td data-label="#" class="sc-key">17</td><td data-label="Idea">Dec 3</td><td data-label="Trade">IOT Dec 4 40 straddle (top pick)</td><td data-label="Entry price (est.)">$4.30 debit</td><td data-label="Stock, entry to exit">41.82 to 41.45</td><td data-label="Exit">Dec 4 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$285</td><td data-label="Return on risk" class="num neg">-66%</td></tr>
+<tr><td data-label="#" class="sc-key">18</td><td data-label="Idea">Dec 3</td><td data-label="Trade">GWRE Dec 4 115/125/175/185 condor, re-centered</td><td data-label="Entry price (est.)">$2.72 credit</td><td data-label="Stock, entry to exit">151.10 to 141.98</td><td data-label="Exit">Dec 4 open, target</td><td data-label="Est. P/L" class="num pos">+$136</td><td data-label="Return on risk" class="num pos">+18%</td></tr>
+<tr><td data-label="#" class="sc-key">19</td><td data-label="Idea">Dec 3</td><td data-label="Trade">PATH Dec 4 12.5 straddle</td><td data-label="Entry price (est.)">$1.60 debit</td><td data-label="Stock, entry to exit">11.41 to 10.70</td><td data-label="Exit">Dec 4 open, planned exit</td><td data-label="Est. P/L" class="num pos">+$20</td><td data-label="Return on risk" class="num pos">+12%</td></tr>
+<tr><td data-label="#" class="sc-key">20</td><td data-label="Idea">Dec 4</td><td data-label="Trade">AVGO Dec 11 290/280 put spread (top pick)</td><td data-label="Entry price (est.)">$2.00 credit</td><td data-label="Stock, entry to exit">328.03 to 323.92</td><td data-label="Exit">Dec 10 open, target</td><td data-label="Est. P/L" class="num pos">+$100</td><td data-label="Return on risk" class="num pos">+12%</td></tr>
+<tr><td data-label="#" class="sc-key">21</td><td data-label="Idea">Dec 4</td><td data-label="Trade">AVAV Dec 11 100/115 call spread, re-centered</td><td data-label="Entry price (est.)">$4.81 debit</td><td data-label="Stock, entry to exit">106.83 to 101.60</td><td data-label="Exit">Dec 7 open, stop</td><td data-label="Est. P/L" class="num neg">-$242</td><td data-label="Return on risk" class="num neg">-50%</td></tr>
+<tr><td data-label="#" class="sc-key">22</td><td data-label="Idea">Dec 4</td><td data-label="Trade">QQQ Dec 18 620/610 put spread</td><td data-label="Entry price (est.)">$2.30 credit</td><td data-label="Stock, entry to exit">660.76 to 632.60</td><td data-label="Exit">Dec 10 close, stop</td><td data-label="Est. P/L" class="num neg">-$121</td><td data-label="Return on risk" class="num neg">-16%</td></tr>
+<tr><td data-label="#" class="sc-key">23</td><td data-label="Idea">Dec 7</td><td data-label="Trade">SNPS Dec 11 340/360/460/480 condor (top pick)</td><td data-label="Entry price (est.)">$4.80 credit</td><td data-label="Stock, entry to exit">419.81 to 451.00</td><td data-label="Exit">Dec 9 open, planned exit</td><td data-label="Est. P/L" class="num pos">+$159</td><td data-label="Return on risk" class="num pos">+10%</td></tr>
+<tr><td data-label="#" class="sc-key">26</td><td data-label="Idea">Dec 7</td><td data-label="Trade">CIEN Dec 11 220/210 put spread</td><td data-label="Entry price (est.)">$1.80 credit</td><td data-label="Stock, entry to exit">263.50 to 247.00</td><td data-label="Exit">Dec 10 open, target</td><td data-label="Est. P/L" class="num pos">+$90</td><td data-label="Return on risk" class="num pos">+11%</td></tr>
+<tr><td data-label="#" class="sc-key">59</td><td data-label="Idea">Dec 7 chat</td><td data-label="Trade">AVGO Dec 11 280/270 put spread</td><td data-label="Entry price (est.)">$0.90 credit</td><td data-label="Stock, entry to exit">310.22 to 323.92</td><td data-label="Exit">Dec 10 open, planned exit</td><td data-label="Est. P/L" class="num pos">+$90</td><td data-label="Return on risk" class="num pos">+10%</td></tr>
+<tr><td data-label="#" class="sc-key">27</td><td data-label="Idea">Dec 8</td><td data-label="Trade">GME Dec 11 25 straddle (top pick)</td><td data-label="Entry price (est.)">$2.10 debit</td><td data-label="Stock, entry to exit">25.41 to 24.87</td><td data-label="Exit">Dec 9 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$171</td><td data-label="Return on risk" class="num neg">-82%</td></tr>
+<tr><td data-label="#" class="sc-key">28</td><td data-label="Idea">Dec 8</td><td data-label="Trade">MTN Dec 11 117.5/122.5/152.5/157.5 condor, re-centered</td><td data-label="Entry price (est.)">$1.20 credit</td><td data-label="Stock, entry to exit">137.15 to 137.39</td><td data-label="Exit">Dec 10 open, target</td><td data-label="Est. P/L" class="num pos">+$60</td><td data-label="Return on risk" class="num pos">+16%</td></tr>
+<tr><td data-label="#" class="sc-key">29</td><td data-label="Idea">Dec 8</td><td data-label="Trade">JACK Dec 11 11/12/18/19 condor, re-centered</td><td data-label="Entry price (est.)">$0.25 credit</td><td data-label="Stock, entry to exit">12.33 to 12.27</td><td data-label="Exit">Dec 10 open, target</td><td data-label="Est. P/L" class="num pos">+$12</td><td data-label="Return on risk" class="num pos">+21%</td></tr>
+<tr><td data-label="#" class="sc-key">30</td><td data-label="Idea">Dec 8</td><td data-label="Trade">UEC Dec 11 5.5/5 put spread, re-centered</td><td data-label="Entry price (est.)">$0.09 credit</td><td data-label="Stock, entry to exit">6.09 to 5.70</td><td data-label="Exit">Dec 10 open, target</td><td data-label="Est. P/L" class="num pos">+$5</td><td data-label="Return on risk" class="num pos">+12%</td></tr>
+<tr><td data-label="#" class="sc-key">31</td><td data-label="Idea">Dec 9</td><td data-label="Trade">RH Dec 11 100 straddle (top pick), re-centered</td><td data-label="Entry price (est.)">$10.84 debit</td><td data-label="Stock, entry to exit">83.29 to 77.22</td><td data-label="Exit">Dec 11 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$341</td><td data-label="Return on risk" class="num neg">-31%</td></tr>
+<tr><td data-label="#" class="sc-key">32</td><td data-label="Idea">Dec 9</td><td data-label="Trade">ADBE Dec 11 185/190/245/250 condor, re-centered</td><td data-label="Entry price (est.)">$1.34 credit</td><td data-label="Stock, entry to exit">208.10 to 197.71</td><td data-label="Exit">Dec 10 open, target</td><td data-label="Est. P/L" class="num pos">+$67</td><td data-label="Return on risk" class="num pos">+19%</td></tr>
+<tr><td data-label="#" class="sc-key">33</td><td data-label="Idea">Dec 9</td><td data-label="Trade">SPY Dec 11 695/700/740/745 condor, re-centered</td><td data-label="Entry price (est.)">$1.26 credit</td><td data-label="Stock, entry to exit">724.75 to 703.50</td><td data-label="Exit">Dec 10 close, stop</td><td data-label="Est. P/L" class="num neg">-$90</td><td data-label="Return on risk" class="num neg">-24%</td></tr>
+<tr><td data-label="#" class="sc-key">34</td><td data-label="Idea">Dec 9</td><td data-label="Trade">COST Dec 11 1060 put / 1100 call strangle, re-centered</td><td data-label="Entry price (est.)">$14.81 debit</td><td data-label="Stock, entry to exit">1066.32 to 1069.44</td><td data-label="Exit">Dec 11 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$1,481</td><td data-label="Return on risk" class="num neg">-100%</td></tr>
+<tr><td data-label="#" class="sc-key">35</td><td data-label="Idea">Dec 10</td><td data-label="Trade">PL Dec 11 12 straddle (top pick), re-centered</td><td data-label="Entry price (est.)">$2.05 debit</td><td data-label="Stock, entry to exit">12.36 to 11.05</td><td data-label="Exit">Dec 11 open, planned exit</td><td data-label="Est. P/L" class="num neg">-$48</td><td data-label="Return on risk" class="num neg">-23%</td></tr>
+<tr><td data-label="#" class="sc-key">61</td><td data-label="Idea">Dec 10 chat</td><td data-label="Trade">NVDA Jan 15 120/110 put spread (YouTube Short)</td><td data-label="Entry price (est.)">$1.90 credit</td><td data-label="Stock, entry to exit">128.16 to 123.62</td><td data-label="Exit">Dec 14 close, stop</td><td data-label="Est. P/L" class="num neg">-$78</td><td data-label="Return on risk" class="num neg">-10%</td></tr>
+</tbody></table>
+
+<details class="sc-notes">
+  <summary>Why each trade won or lost</summary>
+<h4>Week of Nov 30 screen and earnings ranking (Nov 29)</h4>
+<ul class="notes">
+<li><strong>1, SPY put spread:</strong> SPY slid from 731.83 to 703.50 by Dec 10, and the spread reached its $11.00 target, about double its cost.</li>
+<li><strong>2, NVDA calendar:</strong> Nvidia closed at 138.81 on Dec 4, below the 140 stop, so the calendar closed at about half its cost.</li>
+<li><strong>3, AMZN call spread:</strong> Amazon stayed between about 250 and 263 and never ran toward 270; it closed near break-even at the Dec 8 time stop.</li>
+<li><strong>4, TSLA call spread:</strong> Tesla stayed under 425 and the spread lost about half its value by the Dec 4 exit. Tesla then gapped down to 370 on Dec 7, so the early exit saved most of the rest.</li>
+<li><strong>5, NetApp condor:</strong> NetApp opened 6.0% lower, well inside the 155 to 190 short strikes, and the condor kept nearly all of its credit.</li>
+<li><strong>6, Salesforce condor:</strong> Salesforce opened 10.4% lower at 172.44, through the 182.5 short put and right at the 172.5 wing. Close to the maximum loss.</li>
+<li><strong>7, Veeva condor:</strong> Veeva opened 8.9% lower at 243.77, just under the 245 short put, but the large $4.32 credit still left a profit.</li>
+<li><strong>8, GitLab condor:</strong> GitLab jumped 22.8% at the open, past the call wing. Close to the maximum loss.</li>
+<li><strong>9, MongoDB straddle:</strong> MongoDB opened 12.1% lower against a 16.6% priced move, so the put gain did not cover the $53 cost. The largest dollar loss in the set.</li>
+<li><strong>10, Samsara condor:</strong> Samsara moved less than 1%, and the small condor kept its whole credit.</li>
+<li><strong>11, Marvell condor:</strong> Marvell opened 5.8% lower, inside the strikes. The strikes were set from a $141 price that was about 9% below the real one, which happened not to matter.</li>
+</ul>
+<h4>Daily ideas, Dec 2 to Dec 4</h4>
+<ul class="notes">
+<li><strong>13, Salesforce condor:</strong> Salesforce opened at 172.44, between the 175 short put and the 167.5 wing. The put side cost about what the credit brought in, so roughly flat.</li>
+<li><strong>14, Snowflake strangle:</strong> Snowflake opened only 2.6% higher at 306.61, inside the 280 to 320 strikes, and the strangle lost almost all of its cost.</li>
+<li><strong>15, Broadcom calendar:</strong> Broadcom fell to 317.18 on Dec 4, below the 320 stop, and the calendar closed at a loss of about a third.</li>
+<li><strong>16, Marvell put spread:</strong> Marvell rallied from 144.70 to 153.92 on Dec 2, and the spread reached its 50% target the same day.</li>
+<li><strong>17, Samsara straddle:</strong> Samsara moved under 1% against a 10.9% priced move. Lost about two thirds.</li>
+<li><strong>18, Guidewire condor:</strong> Guidewire opened 6.0% lower, inside the short strikes. Target reached.</li>
+<li><strong>19, UiPath straddle:</strong> UiPath opened 6.2% lower at 10.70, and the 12.5 put was worth enough for a small gain. The stock was already about 8% below the price the idea assumed, which helped.</li>
+<li><strong>20, Broadcom put spread:</strong> Broadcom never closed below the 305 stop and opened at 323.92 after earnings. Target reached.</li>
+<li><strong>21, AeroVironment call spread:</strong> Following the rule to re-center at the 106.83 open, the stock dipped to 101.60 on Dec 7 and the spread hit its stop before earnings. AeroVironment then jumped 18% on Dec 9. With the 100/115 strikes as written, the trade would have reached its target for about +$340.</li>
+<li><strong>22, QQQ put spread:</strong> QQQ closed at 632.60 on Dec 10, below the 635 stop.</li>
+</ul>
+<h4>Daily ideas, Dec 7 to Dec 10, and chat ideas</h4>
+<ul class="notes">
+<li><strong>23, Synopsys condor:</strong> Synopsys opened 7.4% higher at 451, inside the strikes but close to the 460 short call, so the condor kept about a third of its credit.</li>
+<li><strong>26, Ciena put spread:</strong> Ciena held above 245 before earnings and opened at 247, far above the 220 short put. Target reached.</li>
+<li><strong>59, Broadcom put spread (Dec 7 chat):</strong> Broadcom stayed far above 280 and opened at 323.92 after earnings. Kept the full credit.</li>
+<li><strong>27, GameStop straddle:</strong> GameStop moved only 2.1% after earnings against 8.3% priced. Lost most of the cost. It fell 18% later, on Dec 11, after the exit.</li>
+<li><strong>28, Vail Resorts condor:</strong> Vail barely moved. Target reached.</li>
+<li><strong>29, Jack in the Box condor:</strong> The stock was at 12.33, not the roughly $15 the idea used, so the strikes were re-centered as the idea said. It barely moved, and the target was reached.</li>
+<li><strong>30, Uranium Energy put spread:</strong> Uranium Energy opened 5% lower at 5.70, still above the re-centered short strike near 5.18. Target reached at the open, before the stock fell to 4.92 later that day.</li>
+<li><strong>31, RH straddle:</strong> RH was at 83.29 at entry, not the 98 the idea used, so the straddle was scored at about the 85 strike. It opened 7.3% lower against 13% priced, a loss. It fell 22.6% by that day&#x27;s close, after the planned exit.</li>
+<li><strong>32, Adobe condor:</strong> Adobe opened 5.0% lower, inside the re-centered strikes. Target reached.</li>
+<li><strong>33, SPY condor:</strong> Re-centered after the Fed decision, the short put sat near 705.60. SPY traded down to 702.75 on Dec 10 and hit the stop. With the 700 strike as listed, it would have reached its target for about +$62.</li>
+<li><strong>34, Costco strangle:</strong> Costco moved 0.3% against 3.4% priced. Total loss.</li>
+<li><strong>35, Planet Labs straddle:</strong> Planet Labs opened 10.6% lower against 16.7% priced. Lost about a quarter.</li>
+<li><strong>61, Nvidia 120/110 put spread (YouTube Short):</strong> Nvidia closed at 123.62 on Dec 14, below the Dec 10 low of 125.08, which is the exit rule. Small loss, taken while Nvidia was still above the 120 short strike.</li>
+</ul>
+</details>
+
+<h2 id="open">Still open, not yet entered, or replaced</h2>
+<p>Nine trades are still open and are marked at the Dec 14 close (Oracle at the Dec 15 premarket price). They are not in the win rate.</p>
+<table class="score sc-open">
+<thead><tr><th>#</th><th>Idea</th><th>Trade</th><th>Entry price (est.)</th><th>Stock, entry to latest</th><th>Est. P/L so far</th></tr></thead><tbody>
+<tr><td data-label="#" class="sc-key">41</td><td data-label="Idea">Dec 14</td><td data-label="Trade">Oracle Dec 18 80/85/115/120 condor (top pick)</td><td data-label="Entry price (est.)">$1.70 credit</td><td data-label="Stock, entry to latest">98.60 to about 103.20 premarket</td><td data-label="Est. P/L so far" class="num pos">+$85 if it holds</td></tr>
+<tr><td data-label="#" class="sc-key">52</td><td data-label="Idea">Dec 2 quantum review</td><td data-label="Trade">Sell IonQ Jan 15 2027 25 put</td><td data-label="Entry price (est.)">$1.85 credit</td><td data-label="Stock, entry to latest">27.04 to 28.40</td><td data-label="Est. P/L so far" class="num pos">+$76</td></tr>
+<tr><td data-label="#" class="sc-key">53</td><td data-label="Idea">Dec 2 quantum review</td><td data-label="Trade">Sell D-Wave Mar 19 2027 7 put</td><td data-label="Entry price (est.)">$0.91 credit</td><td data-label="Stock, entry to latest">8.53 to 8.62</td><td data-label="Est. P/L so far" class="num pos">+$10</td></tr>
+<tr><td data-label="#" class="sc-key">54</td><td data-label="Idea">Dec 2 quantum review</td><td data-label="Trade">IonQ Jan 21 2028 30/50 call spread</td><td data-label="Entry price (est.)">$4.40 debit</td><td data-label="Stock, entry to latest">27.04 to 28.40</td><td data-label="Est. P/L so far" class="num neg">-$12</td></tr>
+<tr><td data-label="#" class="sc-key">55</td><td data-label="Idea">Dec 2 quantum review</td><td data-label="Trade">Quantum Computing Inc Jan 21 2028 5/10 call spread</td><td data-label="Entry price (est.)">$0.90 debit</td><td data-label="Stock, entry to latest">5.19 to 5.28</td><td data-label="Est. P/L so far" class="num pos">+$19</td></tr>
+<tr><td data-label="#" class="sc-key">56</td><td data-label="Idea">Dec 2 quantum review</td><td data-label="Trade">Rigetti Mar 19 2027 10/12 call spread</td><td data-label="Entry price (est.)">$0.65 debit</td><td data-label="Stock, entry to latest">9.62 to 9.98</td><td data-label="Est. P/L so far" class="num pos">+$2</td></tr>
+<tr><td data-label="#" class="sc-key">57</td><td data-label="Idea">Dec 8 OKLO post</td><td data-label="Trade">Oklo Jan 15 23/25 call spread (top setup)</td><td data-label="Entry price (est.)">$0.33 credit</td><td data-label="Stock, entry to latest">18.51 to 18.41</td><td data-label="Est. P/L so far" class="num pos">+$4</td></tr>
+<tr><td data-label="#" class="sc-key">58</td><td data-label="Idea">Dec 8 OKLO post</td><td data-label="Trade">Oklo Jan 15 18/15 put spread</td><td data-label="Entry price (est.)">$1.22 debit</td><td data-label="Stock, entry to latest">18.51 to 18.41</td><td data-label="Est. P/L so far" class="num">$0</td></tr>
+<tr><td data-label="#" class="sc-key">60</td><td data-label="Idea">Dec 10 chat</td><td data-label="Trade">Nvidia Jan 15 125/115 put spread</td><td data-label="Entry price (est.)">$1.98 credit</td><td data-label="Stock, entry to latest">128.16 to 123.62</td><td data-label="Est. P/L so far" class="num neg">-$140</td></tr>
+</tbody></table>
+<p>The Nvidia 125/115 spread is the one to watch: Nvidia closed under the 125 short strike on Dec 14, and the chat idea gave no stop.</p>
+
+<h3>Not entered yet</h3>
+<p>These are timed around earnings later this week or were posted today, so there is nothing to score yet.</p>
+<ul>
+  <li><strong>Dec 11:</strong> Jabil Dec 18 195/200/255/260 condor ($1.10 credit), Lennar 67.5/70/87.5/90 condor ($0.55), HEICO 340 straddle ($22.00 debit). Lennar has dropped to 72.88, only about 4% above its 70 short put, so its strikes would need re-centering. HEICO has risen to 364.99, so its straddle strike would move up too.</li>
+  <li><strong>Dec 14:</strong> Micron 640/660/860/880 condor ($6.00 credit), Nike 34 straddle ($2.75 debit).</li>
+  <li><strong>Dec 15:</strong> FuelCell 8.5 straddle ($1.30 debit), Accenture 205/210/260/265 condor ($1.40 credit), Carnival 29.5 straddle ($1.50 debit), CarMax 43/44/56/57 condor ($0.33 credit).</li>
+  <li><strong>Dec 15 gene editing:</strong> CRISPR Jan 15 40/45 call spread ($1.60 debit, top pick), CRISPR 35/32.5 put spread ($0.55 credit), Beam 24/22 put spread ($0.48 credit), Intellia 10/12 call spread ($0.40 credit).</li>
+</ul>
+
+<h3>Left out of the totals</h3>
+<ul>
+  <li><strong>Replaced by a later version, so not scored twice:</strong> Planet Labs 11.5 straddle (Dec 7, replaced Dec 10), Adobe 185/195/250/260 condor (Dec 7, replaced Dec 9), Micron 580/600/860/880 condor (Dec 10, replaced Dec 14), Oracle 75/80/115/120 condor (Dec 10, replaced Dec 14) and the Oracle 70/75/115/120 condor in the Dec 10 YouTube Short (replaced Dec 14).</li>
+  <li><strong>Marked pass:</strong> Snowflake 275 straddle from the Nov 29 ranking. It would have lost about $884.</li>
+  <li><strong>Discussed without a specific trade:</strong> Broadcom cash-secured put near $280 (Dec 7, no expiry given; Broadcom stayed above 300), the Nvidia $120 cash-secured put (compared, not recommended), AGNC (Dec 8, wait for a level), the Dec 4 SharkWater post on puts after the OpenAI selloff, and the lower-ranked quantum ideas.</li>
+</ul>
+
+<h2 id="method">How this was scored</h2>
+<p>The stock prices are real; every option price is a model estimate, because historical option quotes were not available.</p>
+<ul>
+  <li><strong>Entry:</strong> each trade was entered at the price the idea estimated, at the time its plan named (for example the close on report day, or the next open). Real fills could have been better or worse.</li>
+  <li><strong>Option values:</strong> Black-Scholes on real daily open and close prices. Volatility was backed out of each idea's own estimated price. For earnings trades, the earnings move was priced in until the report and dropped out after it.</li>
+  <li><strong>Rules followed as written:</strong> profit targets, stops, time stops and planned exit times from each idea. When a target was hit, the trade was booked at the target price, even if the stock gapped further.</li>
+  <li><strong>Re-centering:</strong> 10 scored ideas said to re-center strikes on the price at entry. Where the real price differed, strikes, cost and stops were shifted by the same percentage. This turned AeroVironment and the Dec 9 SPY condor into losses that would have been wins at the strikes as listed.</li>
+  <li><strong>Stale prices:</strong> Marvell (Nov 29 condor), the Samsara and UiPath straddles (Dec 3) and MongoDB were 5% to 9% away from the prices the ideas assumed, with no re-centering rule. They are scored at the strikes as listed.</li>
+  <li><strong>Midday exits</strong> (SPY Dec 11, Oracle Dec 15) use the average of that day's open and close.</li>
+  <li><strong>Nvidia Short rule:</strong> the exit "if Nvidia breaks its post-filing low" was read as a close below the Dec 10 low of 125.08.</li>
+</ul>
+
+<h3>What could not be checked</h3>
+<ul>
+  <li>Veeva, Samsara, Guidewire and CRISPR prices end Dec 11. None of their scored trades needed later prices.</li>
+  <li>Lennar and IonQ have only a closing price for Dec 14.</li>
+  <li>MongoDB and Snowflake prices come from a single source each.</li>
+  <li>Oracle's result uses a Dec 15 premarket indication of about $103.20, not a traded price.</li>
+  <li>Commissions and the gap between bid and ask prices are not included. On small, short-dated spreads they could take a large share of the profit.</li>
+</ul>
+
+<p class="sc-src">Stock prices from daily price tables at Stock Analysis, Twelve Data, TipRanks, Quiver Quantitative, Investing.com, techi.com and massive.com, checked against each other where more than one was available. Trade details come from this site's pages, the SharkWater posts and chat ideas. Scored Dec 15, 2026.</p>
+
+</div>
+</div>

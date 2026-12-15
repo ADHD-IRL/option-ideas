@@ -49,6 +49,14 @@ title: Home
 </section>
 
 <section class="wrap">
+  <h2 class="section-h">How the ideas have done</h2>
+  <a class="sc-home" href="{{ '/scorecard/' | relative_url }}">
+    <div><strong>Scorecard, Nov 29 to Dec 15</strong><span>34 closed trades, 16 won. Sold condors and credit spreads made money; bought straddles lost most of what they risked. Model prices, research only.</span></div>
+    <em>See the scorecard &rarr;</em>
+  </a>
+</section>
+
+<section class="wrap">
   <h2 class="section-h">Every page, newest first</h2>
   <div class="cards">
     {% for w in weeks limit: 9 %}{% include week-card.html week=w %}{% endfor %}
