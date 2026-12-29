@@ -22,3 +22,5 @@
   blurb: "Sell a put and a call at the same strike and buy a lower put and a higher call as wings. Pays most if the stock ends near the middle strike; the most you can lose is the wing width minus the credit."
 - name: "Bear call spread"
   blurb: "Sell a call and buy a higher call for a credit. Pays if the stock stays below the short strike; the most you can lose is the width minus the credit."
+- name: "Put calendar"
+  blurb: "Sell a near-dated put and buy a later one at the same strike. Pays if the stock sits near the strike while the near option's extra premium fades."
